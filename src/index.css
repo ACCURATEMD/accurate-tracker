@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Reset button default styles */
+  button {
+    border: none;
+    outline: none;
+    background: none;
+    padding: 0;
+    margin: 0;
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    cursor: pointer;
+    color: inherit;
+    text-decoration: none;
+    text-align: center;
+    vertical-align: middle;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  
+  /* Ensure button text is selectable and displays correctly */
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+  
+  /* Fix button focus and active states */
+  button:focus {
+    outline: none;
+  }
+  
+  button:active {
+    transform: translateY(1px);
+  }
+}
+
+@layer components {
+  /* Standard button styles */
+  .btn {
+    @apply inline-flex items-center justify-center px-4 py-2 text-sm font-medium rounded-lg border transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2;
+  }
+  
+  .btn-primary {
+    @apply bg-blue-600 hover:bg-blue-700 focus:ring-blue-500 text-white border-transparent;
+  }
+  
+  .btn-secondary {
+    @apply bg-gray-100 hover:bg-gray-200 focus:ring-gray-500 text-gray-700 border-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 dark:text-gray-200 dark:border-gray-600;
+  }
+  
+  .btn-success {
+    @apply bg-green-600 hover:bg-green-700 focus:ring-green-500 text-white border-transparent;
+  }
+  
+  .btn-danger {
+    @apply bg-red-600 hover:bg-red-700 focus:ring-red-500 text-white border-transparent;
+  }
+  
+  .btn-warning {
+    @apply bg-orange-600 hover:bg-orange-700 focus:ring-orange-500 text-white border-transparent;
+  }
+}
+
+@layer utilities {
+  .line-clamp-3 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+  
+  /* Force button styles to override browser defaults */
+  .btn-override {
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    appearance: none !important;
+    background-image: none !important;
+    box-shadow: none !important;
+  }
+}
